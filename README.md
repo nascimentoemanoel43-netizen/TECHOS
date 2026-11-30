@@ -39,3 +39,19 @@ O TechOS segue o padrão arquitetural Cliente-Servidor dividido em 3 camadas:
 - **Banco de Dados (Persistência):** SGBD relacional MySQL (porta 3306) gerenciado via XAMPP e MySQL Workbench.
 
 ![Diagrama de Arquitetura TechOS](docs/arquitetura-techos.png)
+## Configuração do ambiente
+
+1. Crie uma cópia do arquivo `.env.example`.
+2. Renomeie a cópia para `.env`.
+3. Configure as variáveis conforme seu ambiente.
+4. Não compartilhe o arquivo `.env`, pois ele contém configurações privadas.
+
+### Variáveis de ambiente
+
+- APP_PORT: porta da aplicação.
+- DB_HOST: endereço do servidor MySQL.
+- DB_PORT: porta do MySQL.
+- DB_NAME: nome do banco de dados.
+- DB_USER: usuário do banco.
+- DB_PASS: senha do banco.
+- JWT_SECRET: chave secreta para autenticação.
