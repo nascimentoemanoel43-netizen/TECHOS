@@ -1,0 +1,76 @@
+openapi: 3.0.3
+info:
+  title: TechOS API
+  version: 4.0.0
+  description: API para autenticação e gerenciamento de ordens de serviço.
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/health:
+    get:
+      summary: Verifica disponibilidade da API
+      responses:
+        '200':
+          description: API disponível
+  /api/login:
+    post:
+      summary: Autentica usuário e retorna JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, senha]
+              properties:
+                email: { type: string, format: email }
+                senha: { type: string }
+      responses:
+        '200': { description: Login realizado }
+        '400': { description: Dados ausentes }
+        '401': { description: Credenciais inválidas }
+  /api/os:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Lista ordens de serviço
+      responses:
+        '200': { description: Lista retornada }
+        '401': { description: Não autenticado }
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Cria ordem de serviço
+      responses:
+        '201': { description: Ordem criada }
+        '400': { description: Dados inválidos }
+        '401': { description: Não autenticado }
+  /api/os/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: integer }
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Busca uma ordem
+      responses:
+        '200': { description: Ordem encontrada }
+        '404': { description: Não encontrada }
+    put:
+      security: [{ bearerAuth: [] }]
+      summary: Atualiza uma ordem
+      responses:
+        '200': { description: Ordem atualizada }
+        '400': { description: Dados inválidos }
+        '404': { description: Não encontrada }
+    delete:
+      security: [{ bearerAuth: [] }]
+      summary: Remove uma ordem
+      responses:
+        '200': { description: Ordem removida }
+        '404': { description: Não encontrada }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

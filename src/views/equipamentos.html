@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechOS | Equipamentos</title><link rel="stylesheet" href="css/style.css"></head>
+<body><main class="container">
+<header class="topo"><h1>Equipamentos</h1><a class="botao-link" href="dashboard.html">Voltar ao painel</a></header>
+<section class="painel"><h2>Cadastrar equipamento</h2>
+<form id="form-equipamento">
+<label for="cliente_id">Cliente</label><select id="cliente_id" name="cliente_id" required><option value="">Carregando clientes...</option></select>
+<label for="tipo">Tipo</label><input id="tipo" name="tipo" placeholder="Notebook, impressora..." required>
+<label for="marca">Marca</label><input id="marca" name="marca">
+<label for="modelo">Modelo</label><input id="modelo" name="modelo">
+<label for="numero_serie">Número de série</label><input id="numero_serie" name="numero_serie" required>
+<button type="submit">Salvar equipamento</button><p id="mensagem" role="status" aria-live="polite"></p>
+</form></section>
+<section class="painel" style="margin-top:1rem"><h2>Equipamentos cadastrados</h2>
+<div class="tabela-wrap"><table><thead><tr><th>ID</th><th>Cliente</th><th>Tipo</th><th>Marca</th><th>Modelo</th><th>Série</th></tr></thead><tbody id="lista-equipamentos"></tbody></table></div>
+</section></main><script type="module" src="js/equipamentos.js"></script></body></html>

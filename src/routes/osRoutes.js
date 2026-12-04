@@ -1,0 +1,11 @@
+const express = require('express');
+const controller = require('../controllers/osController');
+const authMiddleware = require('../middlewares/authMiddleware');
+const router = express.Router();
+router.use(authMiddleware);
+router.get('/', controller.listar);
+router.get('/:id', controller.buscarPorId);
+router.post('/', controller.criar);
+router.put('/:id', controller.atualizar);
+router.delete('/:id', controller.remover);
+module.exports = router;

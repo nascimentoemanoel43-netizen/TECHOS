@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechOS | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topo"><h1>TechOS</h1><button id="sair" type="button">Sair</button></header>
+    <section class="painel">
+      <h2>Ordens de serviço</h2>
+      <p id="mensagem" role="status" aria-live="polite"></p>
+      <nav class="acoes"><a class="botao-link" href="nova-os.html">Nova ordem</a> <a class="botao-link" href="clientes.html">Clientes</a> <a class="botao-link" href="equipamentos.html">Equipamentos</a></nav>
+      <div class="tabela-wrap">
+        <table>
+          <thead><tr><th scope="col">Nº</th><th scope="col">Cliente</th><th scope="col">Descrição</th><th scope="col">Prioridade</th><th scope="col">Status</th></tr></thead>
+          <tbody id="lista-os"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

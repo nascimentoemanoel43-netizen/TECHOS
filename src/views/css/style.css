@@ -1,0 +1,14 @@
+:root { font-family: system-ui, Arial, sans-serif; color: #172033; background: #f3f5f8; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+.container { width: min(100% - 2rem, 1000px); margin: 2rem auto; }
+.painel { background: white; padding: 1.5rem; border-radius: 14px; box-shadow: 0 5px 24px #14213d12; }
+.topo { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+form { display:grid; gap:.65rem; max-width:520px; }
+input, textarea, select, button { width:100%; padding:.8rem; border:1px solid #b8c2d1; border-radius:8px; font:inherit; }
+button, .botao-link { background:#173b70; color:white; border:0; cursor:pointer; text-decoration:none; text-align:center; padding:.8rem 1rem; border-radius:8px; display:inline-block; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline:3px solid #e5a000; outline-offset:2px; }
+.tabela-wrap { overflow-x:auto; margin-top:1rem; }
+table { width:100%; border-collapse:collapse; min-width:620px; }
+th, td { padding:.75rem; border-bottom:1px solid #e1e6ed; text-align:left; }
+@media (max-width:600px) { .container { width:min(100% - 1rem, 1000px); margin: .5rem auto; } .painel { padding:1rem; } }
